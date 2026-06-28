@@ -1,0 +1,43 @@
+{
+  "_说明": "权限白名单 + 安全护栏。deny 里的破坏性操作会被拦下,逼 Claude 停下来问你,而不是自己梭哈。按你的项目把命令补全。",
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Grep(*)",
+      "Glob(*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/secrets/**)"
+    ]
+  },
+  "hooks": {
+    "_说明": "PostToolUse 示例:每次 Claude 改完文件,自动跑格式化。把命令换成你项目的(prettier / black / gofmt 等)。不需要就删掉 hooks 整段。",
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[hook] 文件已改动,记得在这里接上你的格式化命令,例如 npx prettier --write 改动的文件'"
+          }
+        ]
+      }
+    ]
+  }
+}
